@@ -10,7 +10,10 @@ export default function ChatWindow() {
   const { messages } = useSelector((state: RootState) => state.chat);
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+
+    console.log(messages);
+
+    useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 

@@ -22,13 +22,13 @@ function* handleSendMessage(action: ReturnType<typeof sendMessage>) {
     : [];
 
   try {
-    const response: { response: string } = yield call(
+    const response: { reply: string } = yield call(
       sendToAgent,
       serverUrl,
       token ?? '',
       { message: action.payload, history }
     );
-    yield put(receiveMessage({ content: response.response }));
+    yield put(receiveMessage({ content: response.reply }));
   } catch (error) {
     yield put(
       receiveError(error instanceof Error ? error.message : 'Unknown error')
